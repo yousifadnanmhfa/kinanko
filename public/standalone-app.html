@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كنانكو - تطبيق المحاسبة والأقساط</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #4361ee;
+      --secondary: #7209b7;
+      --accent: #f72585;
+      --success: #4cc9f0;
+      --warning: #f9c74f;
+      --danger: #f94144;
+      --dark: #0f172a;
+      --gray: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.95);
+    }
+    
+    html {
+      direction: rtl;
+      font-family: 'Cairo', sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    body.dark {
+      background: radial-gradient(circle at center, #020617 0%, #111827 100%);
+      --card-bg: rgba(15, 23, 42, 0.96);
+      --dark: #e5e7eb;
+      --gray: #9ca3af;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1000px;
+    }
+    
+    .auth-container {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    
+    .card-neo {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      border: 2px solid rgba(0,0,0,0.1);
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    body.dark .card-neo {
+      border-color: rgba(255,255,255,0.1);
+    }
+    
+    .logo {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    
+    .logo h1 {
+      font-size: 2.2em;
+      font-weight: 900;
+      background: linear-gradient(135deg, #4361ee, #7209b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .logo p {
+      color: #666;
+      margin-top: 5px;
+      font-size: 14px;
+    }
+    
+    body.dark .logo p {
+      color: #9ca3af;
+    }
+    
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    
+    .tab-btn {
+      flex: 1;
+      padding: 12px 15px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--primary);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .tab-btn:hover {
+      background: rgba(67, 97, 238, 0.1);
+    }
+    
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+    
+    .form-group {
+      margin-bottom: 18px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 14px;
+    }
+    
+    body.dark .form-group label {
+      color: #e5e7eb;
+    }
+    
+    .input-neo {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: white;
+      text-align: right;
+    }
+    
+    body.dark .input-neo {
+      background: #020617;
+      border-color: #374151;
+      color: #e5e7eb;
+    }
+    
+    .input-neo:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    }
+    
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #4361ee, #7209b7);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+    }
+    
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .forgot-link {
+      text-align: center;
+      margin-top: 18px;
+    }
+    
+    .forgot-link a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    
+    .forgot-link a:hover {
+      text-decoration: underline;
+    }
+    
+    .back-link {
+      text-align: center;
+      margin-top: 15px;
+    }
+    
+    .back-link a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    
+    .message {
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 14px;
+      display: none;
+    }
+    
+    .message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+    
+    .message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+    
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      padding: 12px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+    
+    body.dark .theme-toggle {
+      background: rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    
+    /* Dashboard Styles */
+    .dashboard {
+      display: none;
+      width: 100%;
+    }
+    
+    .dashboard.active {
+      display: block;
+    }
+    
+    .auth-container.hidden {
+      display: none;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 15px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+    }
+    
+    .header h2 {
+      font-size: 1.3em;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .header-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+    }
+    
+    .header-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    .welcome-card {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    body.dark .welcome-card {
+      color: #e5e7eb;
+    }
+    
+    .welcome-card h3 {
+      font-size: 1.5em;
+      margin-bottom: 5px;
+    }
+    
+    .username-gradient {
+      background: linear-gradient(135deg, #f97316 0%, #8b5cf6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 800;
+    }
+    
+    body.dark .username-gradient {
+      background: linear-gradient(135deg, #facc15 0%, #f97316 50%, #fb7185 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .nav-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    @media (min-width: 768px) {
+      .nav-buttons {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .nav-btn {
+      background: var(--card-bg);
+      border: 2px solid #e0e0e0;
+      padding: 25px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    body.dark .nav-btn {
+      border-color: #374151;
+      color: #e5e7eb;
+    }
+    
+    .nav-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      border-color: var(--primary);
+    }
+    
+    .nav-btn span {
+      font-size: 32px;
+    }
+    
+    .nav-btn p {
+      font-weight: 600;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* Section Styles */
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease-out;
+    }
+    
+    .section.active {
+      display: block;
+    }
+    
+    .section-header {
+      background: linear-gradient(135deg, rgba(67, 97, 238, 0.9), rgba(114, 9, 183, 0.9)), 
+                  url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=60');
+      background-size: cover;
+      background-position: center;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      color: white;
+      text-align: center;
+    }
+    
+    .section-header h2 {
+      font-size: 1.8em;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    
+    .section-header p {
+      opacity: 0.9;
+    }
+    
+    .section-content {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    body.dark .section-content {
+      color: #e5e7eb;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    
+    @media (min-width: 768px) {
+      .form-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .form-row.three-cols {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-success:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    }
+    
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 13px;
+    }
+    
+    .btn-danger:hover {
+      transform: translateY(-1px);
+    }
+    
+    .btn-warning {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 13px;
+    }
+    
+    .btn-secondary {
+      background: linear-gradient(135deg, #6b7280, #4b5563);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Table Styles */
+    .table-container {
+      overflow-x: auto;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    
+    body.dark table {
+      background: #0f172a;
+    }
+    
+    th {
+      background: var(--primary);
+      color: white;
+      padding: 15px 12px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+    
+    body.dark td {
+      border-color: #374151;
+      color: #e5e7eb;
+    }
+    
+    tr:hover {
+      background: rgba(67, 97, 238, 0.05);
+    }
+    
+    body.dark tr:hover {
+      background: rgba(67, 97, 238, 0.1);
+    }
+    
+    .actions-cell {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    
+    .badge {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .badge-success {
+      background: #d4edda;
+      color: #155724;
+    }
+    
+    .badge-warning {
+      background: #fff3cd;
+      color: #856404;
+    }
+    
+    .badge-danger {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    .stat-card {
+      padding: 20px;
+      border-radius: 12px;
+      color: white;
+      text-align: center;
+    }
+    
+    .stat-card.blue { background: linear-gradient(135deg, #4361ee, #3730a3); }
+    .stat-card.green { background: linear-gradient(135deg, #10b981, #059669); }
+    .stat-card.orange { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .stat-card.pink { background: linear-gradient(135deg, #ec4899, #db2777); }
+    
+    .stat-card h4 {
+      font-size: 2em;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    
+    .stat-card p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+    
+    .progress-fill.green { background: linear-gradient(90deg, #10b981, #059669); }
+    .progress-fill.blue { background: linear-gradient(90deg, #4361ee, #3730a3); }
+    .progress-fill.orange { background: linear-gradient(90deg, #f59e0b, #d97706); }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--gray);
+    }
+    
+    .empty-state span {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 15px;
+    }
+    
+    /* Back Button */
+    .back-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+    
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Search Input */
+    .search-box {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    
+    .search-box input {
+      width: 100%;
+      padding: 12px 20px;
+      padding-right: 45px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+    
+    body.dark .search-box input {
+      background: #0f172a;
+      border-color: #374151;
+      color: #e5e7eb;
+    }
+    
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    
+    .search-box::before {
+      content: '🔍';
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+    }
+
+    /* Select Dropdown */
+    select.input-neo {
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 15px center;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    
+    .modal-overlay.active {
+      display: flex;
+    }
+    
+    .modal {
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 450px;
+      width: 90%;
+      animation: fadeIn 0.3s ease-out;
+    }
+    
+    .modal h3 {
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+    
+    body.dark .modal h3 {
+      color: #e5e7eb;
+    }
+    
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    /* Notification Badge */
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #ef4444;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 10px;
+      min-width: 18px;
+      text-align: center;
+    }
+    
+    .nav-btn {
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+  
+  <div class="container">
+    <!-- Auth Screen -->
+    <div class="auth-container" id="auth-container">
+      <div class="card-neo">
+        <div class="logo">
+          <h1>كنانكو</h1>
+          <p>نظام إدارة الأقساط والمحاسبة</p>
+        </div>
+        
+        <div class="tabs">
+          <button class="tab-btn active" id="login-tab" onclick="switchTab('login')">تسجيل الدخول</button>
+          <button class="tab-btn" id="register-tab" onclick="switchTab('register')">حساب جديد</button>
+        </div>
+        
+        <div id="message" class="message"></div>
+        
+        <form id="auth-form" onsubmit="handleSubmit(event)">
+          <div class="form-group" id="username-group" style="display: none;">
+            <label for="username">اسم المستخدم</label>
+            <input type="text" id="username" class="input-neo" placeholder="أدخل اسم المستخدم">
+          </div>
+          
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" class="input-neo" placeholder="example@email.com" required>
+          </div>
+          
+          <div class="form-group" id="password-group">
+            <label for="password">كلمة المرور</label>
+            <input type="password" id="password" class="input-neo" placeholder="••••••••" required minlength="6">
+          </div>
+          
+          <button type="submit" class="btn-primary" id="submit-btn">
+            <span id="btn-text">تسجيل الدخول</span>
+            <div class="spinner" id="spinner"></div>
+          </button>
+        </form>
+        
+        <div class="forgot-link" id="forgot-link">
+          <a href="#" onclick="switchTab('reset'); return false;">نسيت كلمة المرور؟</a>
+        </div>
+        
+        <div class="back-link" id="back-link" style="display: none;">
+          <a href="#" onclick="switchTab('login'); return false;">العودة لتسجيل الدخول</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+      <div class="header">
+        <h2>🏠 كنانكو</h2>
+        <div class="header-actions">
+          <button class="header-btn" onclick="logout()">خروج 🚪</button>
+        </div>
+      </div>
+      
+      <!-- Main Menu -->
+      <div id="main-menu">
+        <div class="welcome-card">
+          <h3>مرحباً، <span class="username-gradient" id="display-username">المستخدم</span> 👋</h3>
+          <p style="color: var(--gray);">اختر قسماً للبدء</p>
+        </div>
+        
+        <div class="nav-buttons">
+          <button class="nav-btn" onclick="showSection('items')">
+            <span>📦</span>
+            <p>إدارة الأصناف</p>
+          </button>
+          <button class="nav-btn" onclick="showSection('customers')">
+            <span>👥</span>
+            <p>إدارة العملاء</p>
+          </button>
+          <button class="nav-btn" onclick="showSection('installments')" id="installments-btn">
+            <span>💳</span>
+            <p>إدارة الأقساط</p>
+            <span class="notification-badge" id="pending-badge" style="display: none;">0</span>
+          </button>
+          <button class="nav-btn" onclick="showSection('statement')">
+            <span>📋</span>
+            <p>كشف الحساب</p>
+          </button>
+          <button class="nav-btn" onclick="showSection('statistics')">
+            <span>📊</span>
+            <p>الإحصائيات</p>
+          </button>
+          <button class="nav-btn" onclick="showSection('settings')">
+            <span>⚙️</span>
+            <p>الإعدادات</p>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Items Section -->
+      <div class="section" id="items-section">
+        <button class="back-btn" onclick="goBack()">→ الرئيسية</button>
+        <div class="section-header" style="background-image: linear-gradient(135deg, rgba(67, 97, 238, 0.9), rgba(114, 9, 183, 0.9)), url('https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=60');">
+          <h2>📦 إدارة الأصناف</h2>
+          <p>إضافة وتعديل وحذف الأصناف</p>
+        </div>
+        
+        <div class="section-content">
+          <h4 style="margin-bottom: 15px;">إضافة صنف جديد</h4>
+          <form onsubmit="addItem(event)">
+            <div class="form-row three-cols">
+              <div class="form-group">
+                <label>اسم الصنف</label>
+                <input type="text" id="item-name" class="input-neo" placeholder="مثال: تلفزيون سامسونج" required>
+              </div>
+              <div class="form-group">
+                <label>السعر</label>
+                <input type="number" id="item-price" class="input-neo" placeholder="0" required min="0">
+              </div>
+              <div class="form-group">
+                <label>الكمية</label>
+                <input type="number" id="item-quantity" class="input-neo" placeholder="1" required min="1" value="1">
+              </div>
+            </div>
+            <button type="submit" class="btn-success">➕ إضافة الصنف</button>
+          </form>
+          
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>اسم الصنف</th>
+                  <th>السعر</th>
+                  <th>الكمية</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="items-table">
+                <tr>
+                  <td colspan="5">
+                    <div class="empty-state">
+                      <span>📦</span>
+                      <p>لا توجد أصناف بعد</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Customers Section -->
+      <div class="section" id="customers-section">
+        <button class="back-btn" onclick="goBack()">→ الرئيسية</button>
+        <div class="section-header" style="background-image: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(5, 150, 105, 0.9)), url('https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=60');">
+          <h2>👥 إدارة العملاء</h2>
+          <p>إضافة وتعديل بيانات العملاء</p>
+        </div>
+        
+        <div class="section-content">
+          <div class="search-box">
+            <input type="text" id="customer-search" placeholder="ابحث عن عميل..." oninput="searchCustomers()">
+          </div>
+          
+          <h4 style="margin-bottom: 15px;">إضافة عميل جديد</h4>
+          <form onsubmit="addCustomer(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>اسم العميل</label>
+                <input type="text" id="customer-name" class="input-neo" placeholder="الاسم الكامل" required>
+              </div>
+              <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input type="tel" id="customer-phone" class="input-neo" placeholder="07xxxxxxxx">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>العنوان</label>
+                <input type="text" id="customer-address" class="input-neo" placeholder="العنوان">
+              </div>
+              <div class="form-group">
+                <label>المبلغ المقدم</label>
+                <input type="number" id="customer-advance" class="input-neo" placeholder="0" min="0" value="0">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>القسط الشهري</label>
+              <input type="number" id="customer-monthly" class="input-neo" placeholder="0" min="0" value="0">
+            </div>
+            <button type="submit" class="btn-success">➕ إضافة العميل</button>
+          </form>
+          
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الاسم</th>
+                  <th>الهاتف</th>
+                  <th>المقدم</th>
+                  <th>القسط</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="customers-table">
+                <tr>
+                  <td colspan="6">
+                    <div class="empty-state">
+                      <span>👥</span>
+                      <p>لا يوجد عملاء بعد</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Installments Section -->
+      <div class="section" id="installments-section">
+        <button class="back-btn" onclick="goBack()">→ الرئيسية</button>
+        <div class="section-header" style="background-image: linear-gradient(135deg, rgba(245, 158, 11, 0.9), rgba(217, 119, 6, 0.9)), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=60');">
+          <h2>💳 إدارة الأقساط</h2>
+          <p>تسجيل ومتابعة الأقساط</p>
+        </div>
+        
+        <div class="section-content">
+          <h4 style="margin-bottom: 15px;">إضافة قسط جديد</h4>
+          <form onsubmit="addInstallment(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>العميل</label>
+                <select id="installment-customer" class="input-neo" required>
+                  <option value="">اختر العميل</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>المبلغ الإجمالي</label>
+                <input type="number" id="installment-amount" class="input-neo" placeholder="0" required min="1">
+              </div>
+            </div>
+            <button type="submit" class="btn-success">➕ إضافة القسط</button>
+          </form>
+          
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>العميل</th>
+                  <th>المبلغ</th>
+                  <th>المتبقي</th>
+                  <th>الحالة</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="installments-table">
+                <tr>
+                  <td colspan="6">
+                    <div class="empty-state">
+                      <span>💳</span>
+                      <p>لا توجد أقساط بعد</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Account Statement Section -->
+      <div class="section" id="statement-section">
+        <button class="back-btn" onclick="goBack()">→ الرئيسية</button>
+        <div class="section-header" style="background-image: linear-gradient(135deg, rgba(236, 72, 153, 0.9), rgba(219, 39, 119, 0.9)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=60');">
+          <h2>📋 كشف الحساب</h2>
+          <p>ملخص حسابات العملاء</p>
+        </div>
+        
+        <div class="section-content">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>العميل</th>
+                  <th>إجمالي الأقساط</th>
+                  <th>المدفوع</th>
+                  <th>المتبقي</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="statement-table">
+                <tr>
+                  <td colspan="6">
+                    <div class="empty-state">
+                      <span>📋</span>
+                      <p>لا توجد بيانات</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Statistics Section -->
+      <div class="section" id="statistics-section">
+        <button class="back-btn" onclick="goBack()">→ الرئيسية</button>
+        <div class="section-header" style="background-image: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(79, 70, 229, 0.9)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=60');">
+          <h2>📊 الإحصائيات</h2>
+          <p>تقارير ورسوم بيانية</p>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <h4 id="stat-total-customers">0</h4>
+            <p>إجمالي العملاء</p>
+          </div>
+          <div class="stat-card green">
+            <h4 id="stat-total-paid">0</h4>
+            <p>إجمالي المدفوع</p>
+          </div>
+          <div class="stat-card orange">
+            <h4 id="stat-total-remaining">0</h4>
+            <p>إجمالي المتبقي</p>
+          </div>
+          <div class="stat-card pink">
+            <h4 id="stat-pending-installments">0</h4>
+            <p>الأقساط المعلقة</p>
+          </div>
+        </div>
+        
+        <div class="section-content">
+          <h4 style="margin-bottom: 15px;">تقرير مفصل</h4>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>العميل</th>
+                  <th>المبلغ</th>
+                  <th>المدفوع</th>
+                  <th>نسبة التسديد</th>
+                </tr>
+              </thead>
+              <tbody id="report-table">
+                <tr>
+                  <td colspan="4">
+                    <div class="empty-state">
+                      <span>📊</span>
+                      <p>لا توجد بيانات</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Settings Section -->
+      <div class="section" id="settings-section">
+        <button class="back-btn" onclick="goBack()">→ الرئيسية</button>
+        <div class="section-header" style="background-image: linear-gradient(135deg, rgba(107, 114, 128, 0.9), rgba(75, 85, 99, 0.9)), url('https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=800&q=60');">
+          <h2>⚙️ الإعدادات</h2>
+          <p>إعدادات الحساب والتطبيق</p>
+        </div>
+        
+        <div class="section-content">
+          <h4 style="margin-bottom: 15px;">تحديث اسم المستخدم</h4>
+          <form onsubmit="updateUserName(event)">
+            <div class="form-group">
+              <label>الاسم الجديد</label>
+              <input type="text" id="new-username" class="input-neo" placeholder="أدخل الاسم الجديد" required>
+            </div>
+            <button type="submit" class="btn-primary">💾 حفظ الاسم</button>
+          </form>
+        </div>
+        
+        <div class="section-content">
+          <h4 style="margin-bottom: 15px;">إدارة البيانات</h4>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-success" onclick="exportData()">📥 تصدير البيانات</button>
+            <label class="btn-warning" style="cursor: pointer;">
+              📤 استيراد البيانات
+              <input type="file" accept=".json" onchange="importData(event)" style="display: none;">
+            </label>
+            <button class="btn-danger" onclick="clearAllData()">🗑️ حذف كل البيانات</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal-overlay" id="payment-modal">
+    <div class="modal">
+      <h3>💰 تسديد قسط</h3>
+      <div class="form-group">
+        <label>مبلغ التسديد</label>
+        <input type="number" id="payment-amount" class="input-neo" placeholder="0" min="1">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closePaymentModal()">إلغاء</button>
+        <button class="btn-success" onclick="processPayment()">تأكيد الدفع</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========== DATA STORAGE ==========
+    let data = {
+      items: [],
+      customers: [],
+      installments: []
+    };
+    
+    let currentTab = 'login';
+    let isLoggedIn = false;
+    let currentPaymentId = null;
+    
+    // Load data from localStorage
+    function loadData() {
+      const savedData = localStorage.getItem('knanko_data');
+      if (savedData) {
+        data = JSON.parse(savedData);
+      }
+      updateAllTables();
+      updateStatistics();
+      updatePendingBadge();
+    }
+    
+    // Save data to localStorage
+    function saveData() {
+      localStorage.setItem('knanko_data', JSON.stringify(data));
+    }
+    
+    // ========== AUTH FUNCTIONS ==========
+    function switchTab(tab) {
+      currentTab = tab;
+      const loginTab = document.getElementById('login-tab');
+      const registerTab = document.getElementById('register-tab');
+      const usernameGroup = document.getElementById('username-group');
+      const passwordGroup = document.getElementById('password-group');
+      const submitBtn = document.getElementById('btn-text');
+      const forgotLink = document.getElementById('forgot-link');
+      const backLink = document.getElementById('back-link');
+      
+      loginTab.classList.remove('active');
+      registerTab.classList.remove('active');
+      hideMessage();
+      
+      if (tab === 'login') {
+        loginTab.classList.add('active');
+        usernameGroup.style.display = 'none';
+        passwordGroup.style.display = 'block';
+        submitBtn.textContent = 'تسجيل الدخول';
+        forgotLink.style.display = 'block';
+        backLink.style.display = 'none';
+        document.getElementById('password').required = true;
+      } else if (tab === 'register') {
+        registerTab.classList.add('active');
+        usernameGroup.style.display = 'block';
+        passwordGroup.style.display = 'block';
+        submitBtn.textContent = 'إنشاء حساب';
+        forgotLink.style.display = 'none';
+        backLink.style.display = 'none';
+        document.getElementById('password').required = true;
+      } else if (tab === 'reset') {
+        usernameGroup.style.display = 'none';
+        passwordGroup.style.display = 'none';
+        submitBtn.textContent = 'إرسال رابط الاستعادة';
+        forgotLink.style.display = 'none';
+        backLink.style.display = 'block';
+        document.getElementById('password').required = false;
+      }
+    }
+    
+    function showMessage(text, type) {
+      const msg = document.getElementById('message');
+      msg.textContent = text;
+      msg.className = 'message ' + type;
+    }
+    
+    function hideMessage() {
+      document.getElementById('message').className = 'message';
+    }
+    
+    function setLoading(loading) {
+      const btn = document.getElementById('submit-btn');
+      const text = document.getElementById('btn-text');
+      const spinner = document.getElementById('spinner');
+      
+      btn.disabled = loading;
+      text.style.display = loading ? 'none' : 'inline';
+      spinner.style.display = loading ? 'block' : 'none';
+    }
+    
+    function handleSubmit(e) {
+      e.preventDefault();
+      hideMessage();
+      
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const username = document.getElementById('username').value;
+      
+      if (currentTab === 'register' && !username) {
+        showMessage('الرجاء إدخال اسم المستخدم', 'error');
+        return;
+      }
+      
+      if (currentTab !== 'reset' && password.length < 6) {
+        showMessage('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
+        return;
+      }
+      
+      setLoading(true);
+      
+      setTimeout(() => {
+        setLoading(false);
+        
+        if (currentTab === 'login') {
+          localStorage.setItem('knanko_logged_in', 'true');
+          localStorage.setItem('knanko_username', email.split('@')[0]);
+          showMessage('تم تسجيل الدخول بنجاح!', 'success');
+          setTimeout(() => showDashboard(), 1000);
+        } else if (currentTab === 'register') {
+          localStorage.setItem('knanko_logged_in', 'true');
+          localStorage.setItem('knanko_username', username);
+          showMessage('تم إنشاء الحساب بنجاح!', 'success');
+          setTimeout(() => showDashboard(), 1000);
+        } else {
+          showMessage('تم إرسال رابط إعادة التعيين إلى بريدك!', 'success');
+          setTimeout(() => switchTab('login'), 2000);
+        }
+      }, 1500);
+    }
+    
+    function showDashboard() {
+      document.getElementById('auth-container').classList.add('hidden');
+      document.getElementById('dashboard').classList.add('active');
+      document.getElementById('display-username').textContent = localStorage.getItem('knanko_username') || 'المستخدم';
+      loadData();
+    }
+    
+    function logout() {
+      if (confirm('هل تريد تسجيل الخروج؟')) {
+        localStorage.removeItem('knanko_logged_in');
+        localStorage.removeItem('knanko_username');
+        document.getElementById('dashboard').classList.remove('active');
+        document.getElementById('auth-container').classList.remove('hidden');
+        document.getElementById('email').value = '';
+        document.getElementById('password').value = '';
+        document.getElementById('username').value = '';
+        goBack();
+        switchTab('login');
+      }
+    }
+    
+    // ========== NAVIGATION ==========
+    function showSection(section) {
+      document.getElementById('main-menu').style.display = 'none';
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(section + '-section').classList.add('active');
+      
+      if (section === 'installments') {
+        updateCustomerDropdown();
+      }
+      if (section === 'statistics') {
+        updateStatistics();
+        updateReportTable();
+      }
+      if (section === 'statement') {
+        updateStatementTable();
+      }
+    }
+    
+    function goBack() {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('main-menu').style.display = 'block';
+    }
+    
+    // ========== ITEMS MANAGEMENT ==========
+    function addItem(e) {
+      e.preventDefault();
+      const name = document.getElementById('item-name').value.trim();
+      const price = parseFloat(document.getElementById('item-price').value);
+      const quantity = parseInt(document.getElementById('item-quantity').value);
+      
+      if (!name || isNaN(price) || isNaN(quantity)) {
+        alert('الرجاء ملء جميع الحقول بشكل صحيح');
+        return;
+      }
+      
+      data.items.push({
+        id: Date.now(),
+        name,
+        price,
+        quantity
+      });
+      
+      saveData();
+      updateItemsTable();
+      
+      document.getElementById('item-name').value = '';
+      document.getElementById('item-price').value = '';
+      document.getElementById('item-quantity').value = '1';
+      
+      alert('تمت إضافة الصنف بنجاح!');
+    }
+    
+    function deleteItem(id) {
+      if (confirm('هل تريد حذف هذا الصنف؟')) {
+        data.items = data.items.filter(item => item.id !== id);
+        saveData();
+        updateItemsTable();
+      }
+    }
+    
+    function updateItemsTable() {
+      const tbody = document.getElementById('items-table');
+      
+      if (data.items.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><span>📦</span><p>لا توجد أصناف بعد</p></div></td></tr>';
+        return;
+      }
+      
+      tbody.innerHTML = data.items.map((item, index) => 
+        '<tr>' +
+          '<td>' + (index + 1) + '</td>' +
+          '<td>' + item.name + '</td>' +
+          '<td>' + item.price.toLocaleString() + '</td>' +
+          '<td>' + item.quantity + '</td>' +
+          '<td class="actions-cell">' +
+            '<button class="btn-danger" onclick="deleteItem(' + item.id + ')">حذف</button>' +
+          '</td>' +
+        '</tr>'
+      ).join('');
+    }
+    
+    // ========== CUSTOMERS MANAGEMENT ==========
+    function addCustomer(e) {
+      e.preventDefault();
+      const name = document.getElementById('customer-name').value.trim();
+      const phone = document.getElementById('customer-phone').value.trim();
+      const address = document.getElementById('customer-address').value.trim();
+      const advance = parseFloat(document.getElementById('customer-advance').value) || 0;
+      const monthly = parseFloat(document.getElementById('customer-monthly').value) || 0;
+      
+      if (!name) {
+        alert('الرجاء إدخال اسم العميل');
+        return;
+      }
+      
+      data.customers.push({
+        id: Date.now(),
+        name,
+        phone,
+        address,
+        advance,
+        monthly
+      });
+      
+      saveData();
+      updateCustomersTable();
+      updateCustomerDropdown();
+      
+      document.getElementById('customer-name').value = '';
+      document.getElementById('customer-phone').value = '';
+      document.getElementById('customer-address').value = '';
+      document.getElementById('customer-advance').value = '0';
+      document.getElementById('customer-monthly').value = '0';
+      
+      alert('تمت إضافة العميل بنجاح!');
+    }
+    
+    function deleteCustomer(id) {
+      if (confirm('هل تريد حذف هذا العميل؟')) {
+        data.customers = data.customers.filter(c => c.id !== id);
+        data.installments = data.installments.filter(i => i.customerId !== id);
+        saveData();
+        updateCustomersTable();
+        updateCustomerDropdown();
+      }
+    }
+    
+    function searchCustomers() {
+      const search = document.getElementById('customer-search').value.toLowerCase();
+      const rows = document.querySelectorAll('#customers-table tr');
+      
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(search) ? '' : 'none';
+      });
+    }
+    
+    function updateCustomersTable() {
+      const tbody = document.getElementById('customers-table');
+      
+      if (data.customers.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><span>👥</span><p>لا يوجد عملاء بعد</p></div></td></tr>';
+        return;
+      }
+      
+      tbody.innerHTML = data.customers.map((customer, index) => 
+        '<tr>' +
+          '<td>' + (index + 1) + '</td>' +
+          '<td>' + customer.name + '</td>' +
+          '<td>' + (customer.phone || '-') + '</td>' +
+          '<td>' + customer.advance.toLocaleString() + '</td>' +
+          '<td>' + customer.monthly.toLocaleString() + '</td>' +
+          '<td class="actions-cell">' +
+            '<button class="btn-danger" onclick="deleteCustomer(' + customer.id + ')">حذف</button>' +
+          '</td>' +
+        '</tr>'
+      ).join('');
+    }
+    
+    function updateCustomerDropdown() {
+      const select = document.getElementById('installment-customer');
+      select.innerHTML = '<option value="">اختر العميل</option>' + 
+        data.customers.map(c => '<option value="' + c.id + '">' + c.name + '</option>').join('');
+    }
+    
+    // ========== INSTALLMENTS MANAGEMENT ==========
+    function addInstallment(e) {
+      e.preventDefault();
+      const customerId = parseInt(document.getElementById('installment-customer').value);
+      const amount = parseFloat(document.getElementById('installment-amount').value);
+      
+      if (!customerId || isNaN(amount) || amount <= 0) {
+        alert('الرجاء اختيار العميل وإدخال المبلغ');
+        return;
+      }
+      
+      data.installments.push({
+        id: Date.now(),
+        customerId,
+        amount,
+        remaining: amount,
+        paid: 0,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      });
+      
+      saveData();
+      updateInstallmentsTable();
+      updatePendingBadge();
+      
+      document.getElementById('installment-customer').value = '';
+      document.getElementById('installment-amount').value = '';
+      
+      alert('تمت إضافة القسط بنجاح!');
+    }
+    
+    function deleteInstallment(id) {
+      if (confirm('هل تريد حذف هذا القسط؟')) {
+        data.installments = data.installments.filter(i => i.id !== id);
+        saveData();
+        updateInstallmentsTable();
+        updatePendingBadge();
+      }
+    }
+    
+    function openPaymentModal(id) {
+      currentPaymentId = id;
+      const installment = data.installments.find(i => i.id === id);
+      document.getElementById('payment-amount').value = '';
+      document.getElementById('payment-amount').max = installment.remaining;
+      document.getElementById('payment-amount').placeholder = 'الحد الأقصى: ' + installment.remaining;
+      document.getElementById('payment-modal').classList.add('active');
+    }
+    
+    function closePaymentModal() {
+      document.getElementById('payment-modal').classList.remove('active');
+      currentPaymentId = null;
+    }
+    
+    function processPayment() {
+      const amount = parseFloat(document.getElementById('payment-amount').value);
+      const installment = data.installments.find(i => i.id === currentPaymentId);
+      
+      if (!amount || amount <= 0) {
+        alert('الرجاء إدخال مبلغ صحيح');
+        return;
+      }
+      
+      if (amount > installment.remaining) {
+        alert('المبلغ أكبر من المتبقي!');
+        return;
+      }
+      
+      installment.paid += amount;
+      installment.remaining -= amount;
+      
+      if (installment.remaining <= 0) {
+        installment.status = 'paid';
+        installment.remaining = 0;
+      }
+      
+      saveData();
+      updateInstallmentsTable();
+      updatePendingBadge();
+      closePaymentModal();
+      
+      alert('تم التسديد بنجاح!');
+    }
+    
+    function updateInstallmentsTable() {
+      const tbody = document.getElementById('installments-table');
+      
+      if (data.installments.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><span>💳</span><p>لا توجد أقساط بعد</p></div></td></tr>';
+        return;
+      }
+      
+      tbody.innerHTML = data.installments.map((installment, index) => {
+        const customer = data.customers.find(c => c.id === installment.customerId);
+        const statusClass = installment.status === 'paid' ? 'badge-success' : 'badge-warning';
+        const statusText = installment.status === 'paid' ? 'مسدد' : 'قيد الدفع';
+        const payBtn = installment.status !== 'paid' ? '<button class="btn-success" onclick="openPaymentModal(' + installment.id + ')">تسديد</button>' : '';
+        
+        return '<tr>' +
+          '<td>' + (index + 1) + '</td>' +
+          '<td>' + (customer ? customer.name : 'محذوف') + '</td>' +
+          '<td>' + installment.amount.toLocaleString() + '</td>' +
+          '<td>' + installment.remaining.toLocaleString() + '</td>' +
+          '<td><span class="badge ' + statusClass + '">' + statusText + '</span></td>' +
+          '<td class="actions-cell">' +
+            payBtn +
+            '<button class="btn-danger" onclick="deleteInstallment(' + installment.id + ')">حذف</button>' +
+          '</td>' +
+        '</tr>';
+      }).join('');
+    }
+    
+    function updatePendingBadge() {
+      const pending = data.installments.filter(i => i.status === 'pending').length;
+      const badge = document.getElementById('pending-badge');
+      
+      if (pending > 0) {
+        badge.textContent = pending;
+        badge.style.display = 'block';
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+    
+    // ========== ACCOUNT STATEMENT ==========
+    function updateStatementTable() {
+      const tbody = document.getElementById('statement-table');
+      
+      if (data.customers.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><span>📋</span><p>لا توجد بيانات</p></div></td></tr>';
+        return;
+      }
+      
+      const customerStats = data.customers.map(customer => {
+        const customerInstallments = data.installments.filter(i => i.customerId === customer.id);
+        const total = customerInstallments.reduce((sum, i) => sum + i.amount, 0);
+        const paid = customerInstallments.reduce((sum, i) => sum + i.paid, 0);
+        const remaining = total - paid;
+        const allPaid = customerInstallments.length > 0 && customerInstallments.every(i => i.status === 'paid');
+        
+        return { customer, total, paid, remaining, allPaid };
+      });
+      
+      tbody.innerHTML = customerStats.map((stat, index) => {
+        const statusClass = stat.allPaid ? 'badge-success' : (stat.remaining > 0 ? 'badge-warning' : 'badge-success');
+        const statusText = stat.total === 0 ? 'لا أقساط' : (stat.allPaid ? 'مسدد' : 'قيد الدفع');
+        
+        return '<tr>' +
+          '<td>' + (index + 1) + '</td>' +
+          '<td>' + stat.customer.name + '</td>' +
+          '<td>' + stat.total.toLocaleString() + '</td>' +
+          '<td>' + stat.paid.toLocaleString() + '</td>' +
+          '<td>' + stat.remaining.toLocaleString() + '</td>' +
+          '<td><span class="badge ' + statusClass + '">' + statusText + '</span></td>' +
+        '</tr>';
+      }).join('');
+    }
+    
+    // ========== STATISTICS ==========
+    function updateStatistics() {
+      const totalCustomers = data.customers.length;
+      const totalPaid = data.installments.reduce((sum, i) => sum + i.paid, 0);
+      const totalRemaining = data.installments.reduce((sum, i) => sum + i.remaining, 0);
+      const pendingCount = data.installments.filter(i => i.status === 'pending').length;
+      
+      document.getElementById('stat-total-customers').textContent = totalCustomers;
+      document.getElementById('stat-total-paid').textContent = totalPaid.toLocaleString();
+      document.getElementById('stat-total-remaining').textContent = totalRemaining.toLocaleString();
+      document.getElementById('stat-pending-installments').textContent = pendingCount;
+    }
+    
+    function updateReportTable() {
+      const tbody = document.getElementById('report-table');
+      
+      if (data.installments.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4"><div class="empty-state"><span>📊</span><p>لا توجد بيانات</p></div></td></tr>';
+        return;
+      }
+      
+      tbody.innerHTML = data.installments.map(installment => {
+        const customer = data.customers.find(c => c.id === installment.customerId);
+        const percentage = installment.amount > 0 ? Math.round((installment.paid / installment.amount) * 100) : 0;
+        const progressClass = percentage >= 100 ? 'green' : (percentage >= 50 ? 'blue' : 'orange');
+        
+        return '<tr>' +
+          '<td>' + (customer ? customer.name : 'محذوف') + '</td>' +
+          '<td>' + installment.amount.toLocaleString() + '</td>' +
+          '<td>' + installment.paid.toLocaleString() + '</td>' +
+          '<td>' +
+            '<div style="display: flex; align-items: center; gap: 10px;">' +
+              '<div class="progress-bar" style="flex: 1;">' +
+                '<div class="progress-fill ' + progressClass + '" style="width: ' + percentage + '%;"></div>' +
+              '</div>' +
+              '<span style="min-width: 45px;">' + percentage + '%</span>' +
+            '</div>' +
+          '</td>' +
+        '</tr>';
+      }).join('');
+    }
+    
+    // ========== SETTINGS ==========
+    function updateUserName(e) {
+      e.preventDefault();
+      const newName = document.getElementById('new-username').value.trim();
+      
+      if (!newName) {
+        alert('الرجاء إدخال الاسم');
+        return;
+      }
+      
+      localStorage.setItem('knanko_username', newName);
+      document.getElementById('display-username').textContent = newName;
+      document.getElementById('new-username').value = '';
+      
+      alert('تم تحديث الاسم بنجاح!');
+    }
+    
+    function exportData() {
+      const exportObj = {
+        items: data.items,
+        customers: data.customers,
+        installments: data.installments,
+        exportDate: new Date().toISOString(),
+        username: localStorage.getItem('knanko_username')
+      };
+      
+      const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'knanko_backup_' + new Date().toLocaleDateString('ar-EG').replace(/\//g, '-') + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      alert('تم تصدير البيانات بنجاح!');
+    }
+    
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      if (!confirm('سيتم استبدال جميع البيانات الحالية. هل تريد المتابعة؟')) {
+        e.target.value = '';
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        try {
+          const imported = JSON.parse(event.target.result);
+          
+          if (imported.items && imported.customers && imported.installments) {
+            data = {
+              items: imported.items,
+              customers: imported.customers,
+              installments: imported.installments
+            };
+            
+            saveData();
+            updateAllTables();
+            updateStatistics();
+            updatePendingBadge();
+            
+            alert('تم استيراد البيانات بنجاح!');
+          } else {
+            alert('ملف غير صالح!');
+          }
+        } catch (err) {
+          alert('خطأ في قراءة الملف!');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+    
+    function clearAllData() {
+      if (confirm('هل أنت متأكد من حذف جميع البيانات؟ لا يمكن التراجع!')) {
+        if (confirm('تأكيد نهائي: سيتم حذف كل الأصناف والعملاء والأقساط!')) {
+          data = { items: [], customers: [], installments: [] };
+          saveData();
+          updateAllTables();
+          updateStatistics();
+          updatePendingBadge();
+          alert('تم حذف جميع البيانات!');
+        }
+      }
+    }
+    
+    function updateAllTables() {
+      updateItemsTable();
+      updateCustomersTable();
+      updateInstallmentsTable();
+    }
+    
+    // ========== THEME ==========
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      const btn = document.querySelector('.theme-toggle');
+      btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+      localStorage.setItem('knanko_dark_mode', document.body.classList.contains('dark'));
+    }
+    
+    // ========== INIT ==========
+    // Check saved theme
+    if (localStorage.getItem('knanko_dark_mode') === 'true') {
+      document.body.classList.add('dark');
+      document.querySelector('.theme-toggle').textContent = '☀️';
+    }
+    
+    // Check saved login state
+    if (localStorage.getItem('knanko_logged_in') === 'true') {
+      showDashboard();
+    }
+  </script>
+</body>
+</html>

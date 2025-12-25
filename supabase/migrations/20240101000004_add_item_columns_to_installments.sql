@@ -1,0 +1,2 @@
+ALTER TABLE installments ADD COLUMN IF NOT EXISTS item_id UUID REFERENCES items(id);
+ALTER TABLE installments ADD COLUMN IF NOT EXISTS item_name TEXT;

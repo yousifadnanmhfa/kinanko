@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #4361ee;
+    --secondary: #7209b7;
+    --accent: #f72585;
+    --success: #4cc9f0;
+    --warning: #f9c74f;
+    --danger: #f94144;
+    --dark: #0f172a;
+    --gray: #64748b;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --dark: #e5e7eb;
+    --gray: #9ca3af;
+    --card-bg: rgba(15, 23, 42, 0.96);
+    
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    direction: rtl;
+    font-family: 'Cairo', sans-serif;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-[#667eea] to-[#764ba2] text-foreground;
+    min-height: 100vh;
+    font-size: 16px;
+  }
+  
+  body.dark {
+    background: radial-gradient(circle at center, #020617 0%, #111827 100%);
+  }
+
+  input, textarea, select, button {
+    font-family: 'Cairo', sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-[#4361ee] text-white font-semibold py-3 px-5 rounded-lg border-2 border-[#4361ee] 
+           transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 
+           focus:outline-none focus:ring-2 focus:ring-[#4361ee] focus:ring-opacity-50;
+  }
+  
+  .btn-secondary {
+    @apply bg-[#7209b7] text-white font-semibold py-3 px-5 rounded-lg border-2 border-[#7209b7] 
+           transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+  }
+  
+  .btn-danger {
+    @apply bg-[#f94144] text-white font-semibold py-3 px-5 rounded-lg border-2 border-[#f94144] 
+           transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+  }
+  
+  .card-neo {
+    background: var(--card-bg);
+    @apply rounded-xl p-5 shadow-lg border-2 border-gray-200 dark:border-gray-700 
+           transition-all duration-300;
+  }
+  
+  .input-neo {
+    @apply w-full py-3 px-4 rounded-lg border-2 border-gray-300 dark:border-gray-600 
+           bg-white dark:bg-[#020617] text-right
+           focus:outline-none focus:border-[#4361ee] focus:ring-2 focus:ring-[#4361ee] focus:ring-opacity-30
+           transition-all duration-300;
+  }
+  
+  .badge-success {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200;
+  }
+  
+  .badge-pending {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200;
+  }
+  
+  .username-gradient {
+    background: linear-gradient(135deg, #f97316 0%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    text-shadow: 0 2px 10px rgba(249, 115, 22, 0.3);
+  }
+  
+  .dark .username-gradient {
+    background: linear-gradient(135deg, #facc15 0%, #f97316 50%, #fb7185 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 10px rgba(251, 191, 36, 0.3);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
